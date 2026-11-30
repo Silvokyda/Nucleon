@@ -1,0 +1,79 @@
+{
+  "experiment_id": "NUC-001",
+  "title": "Cross-Device Offline Inference Baseline",
+  "status": "awaiting_artifact_download_approval",
+  "research_question": "Can a quantized open-weight language model execute entirely offline on ordinary consumer hardware with acceptable memory consumption and inference performance?",
+  "model": {
+    "name": "Qwen3-0.6B",
+    "repository": "QuantFactory/Qwen3-0.6B-GGUF",
+    "revision": "898fbebea59d00726d5c94f820cca987ebe29c42",
+    "file": "models/weights/qwen3-0.6b-q4_k_m.gguf",
+    "format": "GGUF",
+    "quantization": "Q4_K_M",
+    "size_bytes": 484220000,
+    "sha256": "7af3fdf842f87b24672f8a7f1dd50404043f0bfb71093ff91c31d2b49df4631d",
+    "license": "apache-2.0"
+  },
+  "runtime": {
+    "name": "llama.cpp",
+    "release": "b12774",
+    "build_identifier": "171527522610996f5f0acf12334e185156ca8f44",
+    "backend": "CPU",
+    "architecture": "Windows x64 (x86_64)",
+    "prerelease": true,
+    "archive": "llama-b12774-bin-win-cpu-x64.zip",
+    "archive_size_bytes": 25288075,
+    "archive_sha256": "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836",
+    "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip",
+    "cli_path": "runtime/bin/llama-cli.exe",
+    "benchmark_path": "runtime/bin/llama-bench.exe"
+  },
+  "inference": {
+    "context_tokens": 2048,
+    "threads": 4,
+    "gpu_layers": 0,
+    "max_generated_tokens": 128,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0,
+    "reasoning_mode": "thinking enabled by Qwen3 chat-template default; verify with the selected GGUF and runtime",
+    "prompt": "Explain why reproducible experiments matter in one short paragraph."
+  },
+  "performance_plan": {
+    "threads": [1, 2, 4, 8],
+    "repetitions_per_thread_configuration_min": 3,
+    "gpu_layers": 0,
+    "context_tokens": 2048,
+    "generation_tokens": 128,
+    "status": "planned_runtime_help_inspection_pending"
+  },
+  "targets": {
+    "model_storage_bytes_max_exclusive": 500000000,
+    "peak_process_memory_bytes_max_exclusive": 2000000000,
+    "laptop_generation_tokens_per_second_min": 15,
+    "mobile_generation_tokens_per_second_min": 5,
+    "network_dependency": false,
+    "backend_server": false,
+    "cloud_fallback": false
+  },
+  "required_record": [
+    "model_repository_and_immutable_revision",
+    "model_file_sha256",
+    "quantization_format",
+    "inference_engine_version_and_build",
+    "hardware_and_os",
+    "runtime_configuration_and_exact_command",
+    "prompt_processing_tokens_per_second",
+    "generation_tokens_per_second",
+    "time_to_first_token_ms",
+    "peak_process_memory_bytes_and_method",
+    "model_loading_time_ms",
+    "context_tokens",
+    "energy_measurement_and_method_or_unavailable",
+    "thermal_throttling_observation_or_unavailable",
+    "offline_verification_method"
+  ],
+  "notes": "Model metadata and runtime release metadata are pinned in artifact-manifest.json. The model and runtime archive have not been downloaded or locally hashed. The user approved b12774 as the experimental runtime; its prerelease status is accepted. C: now meets the 10 GB free-space gate. Separate explicit approval for the model and runtime downloads is still required."
+}

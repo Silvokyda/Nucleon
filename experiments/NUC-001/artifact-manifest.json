@@ -1,0 +1,64 @@
+{
+  "experiment_id": "NUC-001",
+  "status": "awaiting_artifact_download_approval",
+  "verified_at_local_date": "2026-11-30",
+  "model": {
+    "repository": "QuantFactory/Qwen3-0.6B-GGUF",
+    "source_url": "https://huggingface.co/QuantFactory/Qwen3-0.6B-GGUF/blob/898fbebea59d00726d5c94f820cca987ebe29c42/Qwen3-0.6B.Q4_K_M.gguf",
+    "revision": "898fbebea59d00726d5c94f820cca987ebe29c42",
+    "revision_source": "Hugging Face file metadata lastCommit.id",
+    "filename": "Qwen3-0.6B.Q4_K_M.gguf",
+    "format": "GGUF",
+    "quantization": "Q4_K_M",
+    "size_bytes": 484220000,
+    "sha256": "7af3fdf842f87b24672f8a7f1dd50404043f0bfb71093ff91c31d2b49df4631d",
+    "checksum_source": "Hugging Face LFS metadata",
+    "xet_hash": "f2d64232ac541e4a2af362e99dcfff05e3a1fb31d1ef09827fcdaa443c3ee273",
+    "blob_oid": "3a00bb9294fffbf7e12b003498016fcef31b8d6d",
+    "declared_license": "apache-2.0",
+    "license_source": "Hugging Face model card metadata",
+    "acquired": false,
+    "local_sha256_verified": false
+  },
+  "runtime": {
+    "stable_release": {
+      "repository": "ggml-org/llama.cpp",
+      "tag": "v1.1.0",
+      "commit": "074f1f3f730c1d17f34645d62c1859c74bedbdd8",
+      "prerelease": false,
+      "windows_x64_cpu_binary_asset": null,
+      "finding": "The stable release page links a separate nightly build; the stable release itself exposes no Windows CPU binary asset."
+    },
+    "available_windows_cpu_build": {
+      "tag": "b12774",
+      "commit": "171527522610996f5f0acf12334e185156ca8f44",
+      "prerelease": true,
+      "filename": "llama-b12774-bin-win-cpu-x64.zip",
+      "download_size_bytes": 25288075,
+      "published_sha256": "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836",
+      "architecture": "Windows x64 (x86_64)",
+      "source_url": "https://github.com/ggml-org/llama.cpp/releases/download/b12774/llama-b12774-bin-win-cpu-x64.zip",
+      "extracted_size_bytes": null,
+      "extracted_size_note": "Not published in GitHub release metadata; archive has not been downloaded or inspected.",
+      "selected": true,
+      "selection_approval": "User approved b12774 as the experimental runtime on 2026-11-30; prerelease status accepted for this experiment.",
+      "acquired": false
+    }
+  },
+  "storage_gate": {
+    "drive": "C:",
+    "required_free_bytes_minimum": 10000000000,
+    "observed_free_bytes": 21602140160,
+    "observed_at_local_date": "2026-11-30",
+    "eligible_to_download": true,
+    "recheck_gap_bytes_to_10gb": 0,
+    "cache_cleanup_bytes_recovered_approx": 18072096768,
+    "expected_total_download_bytes": 509508075,
+    "runtime_extracted_size_bytes": null
+  },
+  "approval": {
+    "required_before_download": true,
+    "runtime_selection_approved": true,
+    "artifact_download_approved": false
+  }
+}

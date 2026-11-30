@@ -1,0 +1,58 @@
+# Model weights and converted artifacts
+models/weights/
+*.gguf
+*.ggml
+*.safetensors
+*.pt
+*.pth
+*.bin
+*.onnx
+
+# Downloaded inference runtimes / native build outputs
+runtime/bin/
+runtime/downloads/
+build/
+cmake-build-*/
+out/
+
+# Datasets and local caches
+datasets/raw/
+datasets/processed/
+.cache/
+cache/
+*.cache
+
+# Python / notebooks
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Flutter / Dart generated output
+.dart_tool/
+.packages
+.flutter-plugins
+.flutter-plugins-dependencies
+.flutter-*/
+
+# IDE / OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Secrets and local environment
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets.*
+
+# Temporary logs and scratch output (experiment results are explicitly retained)
+*.tmp
+*.log
+tmp/
+temp/

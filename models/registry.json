@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "models": [
+    {
+      "id": "qwen3-0.6b-q4_k_m-initial-candidate",
+      "name": "Qwen3-0.6B",
+      "repository": null,
+      "revision": null,
+      "filename": "qwen3-0.6b-q4_k_m.gguf",
+      "format": "GGUF",
+      "quantization": "Q4_K_M",
+      "estimated_size_bytes": 484000000,
+      "sha256": null,
+      "license": null,
+      "status": "candidate_unverified",
+      "notes": "Planning candidate only. Resolve exact repository, immutable revision, license, artifact size, and checksum before use."
+    }
+  ]
+}

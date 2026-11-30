@@ -1,0 +1,57 @@
+{
+  "experiment_id": "NUC-001",
+  "run_id": "REPLACE_WITH_UNIQUE_RUN_ID",
+  "status": "not_run",
+  "timestamp_utc": null,
+  "model": {
+    "repository": null,
+    "revision": null,
+    "file": null,
+    "sha256": null,
+    "license": null,
+    "quantization": null,
+    "file_size_bytes": null
+  },
+  "runtime": {
+    "release": null,
+    "build_identifier": null,
+    "cli_sha256": null,
+    "backend": "CPU",
+    "exact_command": null
+  },
+  "hardware": {
+    "device": null,
+    "cpu": null,
+    "physical_cores": null,
+    "logical_processors": null,
+    "physical_ram_bytes": null,
+    "os": null,
+    "power_mode": null
+  },
+  "configuration": {
+    "context_tokens": null,
+    "threads": null,
+    "prompt_tokens": null,
+    "generated_tokens": null,
+    "warm_or_cold": null
+  },
+  "measurements": {
+    "model_loading_time_ms": null,
+    "time_to_first_token_ms": null,
+    "prompt_processing_tokens_per_second": null,
+    "generation_tokens_per_second": null,
+    "peak_process_memory_bytes": null,
+    "memory_measurement_method": null,
+    "energy_wh": null,
+    "energy_method": null,
+    "thermal_throttling_observed": null,
+    "thermal_notes": null
+  },
+  "offline_verification": {
+    "method": null,
+    "network_observation": null,
+    "duration_seconds": null
+  },
+  "raw_output_files": [],
+  "deviations_and_limitations": []
+}

@@ -1,0 +1,50 @@
+{
+  "experiment_id": "NUC-001",
+  "status": "prepared_not_run",
+  "reasoning_mode": "thinking enabled via Qwen3 chat-template default; verify actual GGUF template/runtime behavior before running",
+  "generation_settings": {
+    "context_tokens": 2048,
+    "threads_initial": 4,
+    "gpu_layers": 0,
+    "max_generated_tokens": 128,
+    "temperature": 0.7,
+    "top_p": 0.8,
+    "top_k": 20,
+    "min_p": 0,
+    "repeat_penalty": 1.0
+  },
+  "prompts": [
+    {
+      "id": "general-knowledge",
+      "category": "general_knowledge",
+      "prompt": "Why does the Moon appear to change shape during the month? Answer in two short sentences."
+    },
+    {
+      "id": "arithmetic",
+      "category": "arithmetic",
+      "prompt": "A shop sells 3 notebooks for 240 shillings. At the same price per notebook, how much do 7 notebooks cost? Show the calculation and answer."
+    },
+    {
+      "id": "logical-reasoning",
+      "category": "logical_reasoning",
+      "prompt": "All tulips in a greenhouse are plants. Some plants need daily watering. Does it follow that some tulips need daily watering? Explain briefly."
+    },
+    {
+      "id": "basic-coding",
+      "category": "coding",
+      "prompt": "Write a Python function that returns the largest integer in a non-empty list without using max(). Include one short example call."
+    },
+    {
+      "id": "instruction-following",
+      "category": "instruction_following",
+      "prompt": "Reply with exactly three bullet points. Each bullet must contain one word naming a primary color."
+    },
+    {
+      "id": "kiswahili",
+      "category": "kiswahili",
+      "prompt": "Jibu kwa Kiswahili: Taja njia mbili rahisi za kuhifadhi maji nyumbani."
+    }
+  ],
+  "outputs": null,
+  "note": "These smoke prompts are functional checks, not a benchmark or statistically meaningful capability evaluation. Outputs remain null until actually generated and saved verbatim. Verify the selected runtime accepts the settings before execution."
+}
