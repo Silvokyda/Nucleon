@@ -102,7 +102,8 @@ function Invoke-ObservedProcess {
         [Parameter(Mandatory = $true)][string]$Executable,
         [Parameter(Mandatory = $true)][string[]]$ArgumentList,
         [Parameter(Mandatory = $true)][string]$StdoutPath,
-        [Parameter(Mandatory = $true)][string]$StderrPath
+        [Parameter(Mandatory = $true)][string]$StderrPath,
+        [string]$ProgressLabel = 'Local process'
     )
     $argumentLine = (($ArgumentList | ForEach-Object { Quote-ProcessArgument -Value $_ }) -join ' ')
     $startInfo = New-Object System.Diagnostics.ProcessStartInfo
@@ -124,10 +125,15 @@ function Invoke-ObservedProcess {
         $stderrTask = $process.StandardError.BaseStream.CopyToAsync($stderrStream)
         $peakWorkingSet = 0L
         $firstStdoutByteMs = $null
+        $nextProgressSeconds = 15.0
         while (-not $process.HasExited) {
             $process.Refresh()
             if ($process.WorkingSet64 -gt $peakWorkingSet) { $peakWorkingSet = $process.WorkingSet64 }
             if ($null -eq $firstStdoutByteMs -and $stdoutStream.Length -gt 0) { $firstStdoutByteMs = [math]::Round($watch.Elapsed.TotalMilliseconds, 3) }
+            if ($watch.Elapsed.TotalSeconds -ge $nextProgressSeconds) {
+                Write-Host "$ProgressLabel still running; elapsed=$([math]::Round($watch.Elapsed.TotalSeconds, 0))s, sampled working set=$([math]::Round($process.WorkingSet64 / 1MB, 1)) MiB." -ForegroundColor DarkGray
+                $nextProgressSeconds += 15.0
+            }
             Start-Sleep -Milliseconds 25
         }
         $process.WaitForExit()
@@ -160,27 +166,64 @@ function Invoke-ObservedProcess {
 }
 
 function Get-CliTimingMetrics {
-    param([string]$DiagnosticPath)
-    $text = if (Test-Path -LiteralPath $DiagnosticPath) { Get-Content -Raw -LiteralPath $DiagnosticPath } else { '' }
+    param([string]$DiagnosticPath, [string]$StandardOutputPath)
+    $text = ''
+    foreach ($path in @($StandardOutputPath, $DiagnosticPath)) {
+        if (-not [string]::IsNullOrWhiteSpace($path) -and (Test-Path -LiteralPath $path) -and (Get-Item -LiteralPath $path).Length -gt 0) {
+            $text += [System.IO.File]::ReadAllText($path, [System.Text.Encoding]::UTF8) + "`n"
+        }
+    }
     $number = '([0-9]+(?:\.[0-9]+)?(?:[eE][+-]?[0-9]+)?)'
     $loadMatch = [regex]::Match($text, '(?im)^.*?\bload time\s*=\s*' + $number + '\s*ms')
     $promptMatch = [regex]::Match($text, '(?im)^.*?\bprompt eval time\s*=\s*' + $number + '\s*ms\s*/\s*([0-9]+)\s*tokens.*?,\s*' + $number + '\s*tokens per second')
     $generationMatch = [regex]::Match($text, '(?im)^.*?(?<!prompt )\beval time\s*=\s*' + $number + '\s*ms\s*/\s*([0-9]+)\s*(?:tokens|runs).*?,\s*' + $number + '\s*tokens per second')
+    $bannerMatch = [regex]::Match($text, '\[\s*Prompt:\s*([0-9]+(?:\.[0-9]+)?)\s*t/s\s*\|\s*Generation:\s*([0-9]+(?:\.[0-9]+)?)\s*t/s\s*\]')
+    $promptRate = if ($promptMatch.Success) { [double]$promptMatch.Groups[3].Value } elseif ($bannerMatch.Success) { [double]$bannerMatch.Groups[1].Value } else { $null }
+    $generationRate = if ($generationMatch.Success) { [double]$generationMatch.Groups[3].Value } elseif ($bannerMatch.Success) { [double]$bannerMatch.Groups[2].Value } else { $null }
     return [ordered]@{
         model_loading_time_ms = if ($loadMatch.Success) { [double]$loadMatch.Groups[1].Value } else { $null }
         prompt_processing_time_ms = if ($promptMatch.Success) { [double]$promptMatch.Groups[1].Value } else { $null }
         prompt_processing_tokens = if ($promptMatch.Success) { [int]$promptMatch.Groups[2].Value } else { $null }
-        prompt_processing_tokens_per_second = if ($promptMatch.Success) { [double]$promptMatch.Groups[3].Value } else { $null }
+        prompt_processing_tokens_per_second = $promptRate
         generation_time_ms = if ($generationMatch.Success) { [double]$generationMatch.Groups[1].Value } else { $null }
         generation_tokens = if ($generationMatch.Success) { [int]$generationMatch.Groups[2].Value } else { $null }
-        generation_tokens_per_second = if ($generationMatch.Success) { [double]$generationMatch.Groups[3].Value } else { $null }
+        generation_tokens_per_second = $generationRate
     }
 }
 
 function Get-ChatTemplateMetadataExcerpt {
-    param([string]$DiagnosticPath)
-    if (-not (Test-Path -LiteralPath $DiagnosticPath)) { return @() }
-    return @(Get-Content -LiteralPath $DiagnosticPath | Where-Object { $_ -match '(?i)tokenizer\.chat_template|chat template' })
+    param([string[]]$DiagnosticPaths)
+    $lines = @()
+    foreach ($path in $DiagnosticPaths) {
+        if ((Test-Path -LiteralPath $path -PathType Leaf) -and (Get-Item -LiteralPath $path).Length -gt 0) {
+            $lines += [System.IO.File]::ReadAllLines($path, [System.Text.Encoding]::UTF8) | Where-Object { $_ -match '(?i)tokenizer\.chat_template' }
+        }
+    }
+    return $lines
+}
+
+function Save-CliOutputSections {
+    param([string]$RawStdoutPath, [string]$Prompt)
+    $base = $RawStdoutPath -replace '\.stdout\.txt$', ''
+    $text = [System.IO.File]::ReadAllText($RawStdoutPath, [System.Text.Encoding]::UTF8)
+    $promptMatch = [regex]::Match($text, '(?m)^> ' + [regex]::Escape($Prompt) + '\r?\n')
+    $split = $false
+    $outputPath = "$base.model-output.txt"
+    $diagnosticsPath = "$base.runtime-diagnostics.stdout.txt"
+    $diagnostics = $text
+    if ($promptMatch.Success) {
+        $responseStart = $promptMatch.Index + $promptMatch.Length
+        $remaining = $text.Substring($responseStart)
+        $footerMatch = [regex]::Match($remaining, '(?m)^\[ Prompt:.*(?:\r?\n|$)')
+        if ($footerMatch.Success) {
+            $generatedText = $remaining.Substring(0, $footerMatch.Index) -replace '(?:\r?\n)+$', ''
+            $diagnostics = $text.Substring(0, $promptMatch.Index) + $promptMatch.Value + $remaining.Substring($footerMatch.Index)
+            [System.IO.File]::WriteAllText($outputPath, $generatedText, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+            $split = $true
+        }
+    }
+    [System.IO.File]::WriteAllText($diagnosticsPath, $diagnostics, (New-Object System.Text.UTF8Encoding -ArgumentList $false))
+    return [pscustomobject]@{ output_path = if ($split) { Get-RepoRelativePath -Path $outputPath } else { $null }; diagnostics_stdout_path = Get-RepoRelativePath -Path $diagnosticsPath; split_succeeded = $split }
 }
 
 function Save-RunFiles {
@@ -327,8 +370,8 @@ $results.offline_verification.default_routes_before = $results.offline_verificat
 
 $preflightRoot = Join-Path $runRoot 'preflight'
 New-Item -ItemType Directory -Path $preflightRoot -Force | Out-Null
-$cliVersion = Invoke-ObservedProcess -Executable $cliPath -ArgumentList @('--version') -StdoutPath (Join-Path $preflightRoot 'llama-cli-version.stdout.txt') -StderrPath (Join-Path $preflightRoot 'llama-cli-version.stderr.txt')
-$benchVersion = Invoke-ObservedProcess -Executable $benchPath -ArgumentList @('--version') -StdoutPath (Join-Path $preflightRoot 'llama-bench-version.stdout.txt') -StderrPath (Join-Path $preflightRoot 'llama-bench-version.stderr.txt')
+$cliVersion = Invoke-ObservedProcess -Executable $cliPath -ArgumentList @('--version') -StdoutPath (Join-Path $preflightRoot 'llama-cli-version.stdout.txt') -StderrPath (Join-Path $preflightRoot 'llama-cli-version.stderr.txt') -ProgressLabel 'llama-cli version check'
+$benchVersion = Invoke-ObservedProcess -Executable $benchPath -ArgumentList @('--version') -StdoutPath (Join-Path $preflightRoot 'llama-bench-version.stdout.txt') -StderrPath (Join-Path $preflightRoot 'llama-bench-version.stderr.txt') -ProgressLabel 'llama-bench version check'
 $cliVersionText = (Get-Content -Raw (Join-Path $preflightRoot 'llama-cli-version.stdout.txt')) + (Get-Content -Raw (Join-Path $preflightRoot 'llama-cli-version.stderr.txt'))
 $benchVersionText = (Get-Content -Raw (Join-Path $preflightRoot 'llama-bench-version.stdout.txt')) + (Get-Content -Raw (Join-Path $preflightRoot 'llama-bench-version.stderr.txt'))
 $results.artifacts.runtime.cli_version = $cliVersionText.Trim()
@@ -402,23 +445,29 @@ $cliCommon = @(
 
 try {
     $results.status = 'running_smoke_prompts'
+    Save-RunFiles
+    $smokeIndex = 0
     foreach ($prompt in $promptSet.prompts) {
+        $smokeIndex++
         $base = Join-Path $smokeRoot $prompt.id
         $stdout = "$base.stdout.txt"
         $stderr = "$base.stderr.txt"
         $argv = @($cliCommon + @('-t', "$($generationSettings.threads)", '-p', [string]$prompt.prompt))
+        Write-Host "Smoke prompt $smokeIndex/$($promptSet.prompts.Count): $($prompt.id)" -ForegroundColor Cyan
         try {
-            $run = Invoke-ObservedProcess -Executable $cliPath -ArgumentList $argv -StdoutPath $stdout -StderrPath $stderr
-            $metrics = Get-CliTimingMetrics -DiagnosticPath $stderr
+            $run = Invoke-ObservedProcess -Executable $cliPath -ArgumentList $argv -StdoutPath $stdout -StderrPath $stderr -ProgressLabel "Smoke prompt $($prompt.id)"
+            $sections = Save-CliOutputSections -RawStdoutPath $stdout -Prompt ([string]$prompt.prompt)
+            $metrics = Get-CliTimingMetrics -DiagnosticPath $stderr -StandardOutputPath $stdout
             if ($results.configuration.chat_template.runtime_metadata_excerpt.Count -eq 0) {
-                $templateExcerpt = Get-ChatTemplateMetadataExcerpt -DiagnosticPath $stderr
+                $templateExcerpt = Get-ChatTemplateMetadataExcerpt -DiagnosticPaths @($stdout, $stderr)
                 if ($templateExcerpt.Count -gt 0) {
                     $results.configuration.chat_template.runtime_metadata_excerpt = $templateExcerpt
                     $results.configuration.chat_template.note = 'Template source is embedded GGUF metadata and no override is supplied; runtime diagnostic excerpt is preserved when emitted.'
                 }
             }
-            $results.smoke_prompt_runs += [pscustomobject]@{ prompt_id = $prompt.id; category = $prompt.category; prompt = $prompt.prompt; exit_code = $run.exit_code; executable_path = $run.executable_path; working_directory = $run.working_directory; stdout_path = $run.stdout_path; stderr_path = $run.stderr_path; arguments = $run.arguments; argument_line = $run.argument_line; wall_time_ms = $run.wall_time_ms; model_loading_time_ms = $metrics.model_loading_time_ms; prompt_processing_tokens_per_second = $metrics.prompt_processing_tokens_per_second; generation_tokens_per_second = $metrics.generation_tokens_per_second; time_to_first_token_ms = $null; first_stdout_byte_ms_proxy = $run.first_stdout_byte_ms_proxy; peak_process_working_set_bytes = $run.peak_process_working_set_bytes }
+            $results.smoke_prompt_runs += [pscustomobject]@{ prompt_id = $prompt.id; category = $prompt.category; prompt = $prompt.prompt; exit_code = $run.exit_code; executable_path = $run.executable_path; working_directory = $run.working_directory; stdout_path = $run.stdout_path; stderr_path = $run.stderr_path; model_output_path = $sections.output_path; runtime_diagnostics_stdout_path = $sections.diagnostics_stdout_path; output_extraction_succeeded = $sections.split_succeeded; arguments = $run.arguments; argument_line = $run.argument_line; wall_time_ms = $run.wall_time_ms; model_loading_time_ms = $metrics.model_loading_time_ms; prompt_processing_tokens_per_second = $metrics.prompt_processing_tokens_per_second; generation_tokens_per_second = $metrics.generation_tokens_per_second; time_to_first_token_ms = $null; first_stdout_byte_ms_proxy = $run.first_stdout_byte_ms_proxy; peak_process_working_set_bytes = $run.peak_process_working_set_bytes }
             if ($run.exit_code -ne 0) { $results.errors += "Smoke prompt $($prompt.id) exited $($run.exit_code)." }
+            Write-Host "Smoke prompt $($prompt.id) complete (exit $($run.exit_code))." -ForegroundColor Green
         }
         catch { $results.errors += "Smoke prompt $($prompt.id) failed to launch/capture: $($_.Exception.Message)" }
         Save-RunFiles
@@ -426,21 +475,27 @@ try {
 
     $profilePrompt = [string](($promptSet.prompts | Where-Object { $_.id -eq 'arithmetic' } | Select-Object -First 1).prompt)
     $results.status = 'running_thread_benchmarks'
+    Save-RunFiles
+    $threadIndex = 0
     foreach ($threadCount in $expectedThreads) {
+        $threadIndex++
         $threadDir = Join-Path $benchmarkRoot "threads-$threadCount"
         New-Item -ItemType Directory -Path $threadDir -Force | Out-Null
         $benchStdout = Join-Path $threadDir 'llama-bench.json'
         $benchStderr = Join-Path $threadDir 'llama-bench.stderr.txt'
         $benchArgs = @('-m', $modelPath, '-p', "$benchmarkPromptTokens", '-n', "$benchmarkGenerationTokens", '-t', "$threadCount", '-r', "$expectedRepetitions", '-ngl', '0', '--offline', '--no-warmup', '-o', 'json')
+        Write-Host "Thread configuration $threadIndex/$($expectedThreads.Count): llama-bench, threads=$threadCount, repetitions=$expectedRepetitions." -ForegroundColor Cyan
         $benchRun = $null
         $benchRows = @()
         try {
-            $benchRun = Invoke-ObservedProcess -Executable $benchPath -ArgumentList $benchArgs -StdoutPath $benchStdout -StderrPath $benchStderr
+            $benchRun = Invoke-ObservedProcess -Executable $benchPath -ArgumentList $benchArgs -StdoutPath $benchStdout -StderrPath $benchStderr -ProgressLabel "llama-bench threads=$threadCount"
             if ($benchRun.exit_code -ne 0) { throw "llama-bench exit code $($benchRun.exit_code)" }
             $rawBench = Get-Content -Raw -LiteralPath $benchStdout | ConvertFrom-Json -ErrorAction Stop
             foreach ($row in @($rawBench)) {
-                $testName = [string](Get-Value $row 'test' '')
                 $avgTs = Get-Value $row 'avg_ts'
+                $nPrompt = [int](Get-Value $row 'n_prompt' 0)
+                $nGen = [int](Get-Value $row 'n_gen' 0)
+                $testName = if ($nPrompt -gt 0) { "pp$nPrompt" } elseif ($nGen -gt 0) { "tg$nGen" } else { 'unclassified' }
                 $benchRows += [pscustomobject]@{ test = $testName; avg_tokens_per_second = if ($null -ne $avgTs) { [double]$avgTs } else { $null }; stddev_tokens_per_second = Get-Value $row 'stddev_ts'; samples_tokens_per_second = Get-Value $row 'samples_ts'; prompt_tokens = Get-Value $row 'n_prompt'; generation_tokens = Get-Value $row 'n_gen'; thread_count = Get-Value $row 'n_threads'; raw_row = $row }
             }
         }
@@ -452,12 +507,15 @@ try {
             $profileOut = "$profileBase.stdout.txt"
             $profileErr = "$profileBase.stderr.txt"
             $profileArgs = @($cliCommon + @('-t', "$threadCount", '-p', $profilePrompt))
+            Write-Host "Thread configuration $threadIndex/$($expectedThreads.Count): CLI profile $repetition/$expectedRepetitions, threads=$threadCount." -ForegroundColor Cyan
             try {
-                $profile = Invoke-ObservedProcess -Executable $cliPath -ArgumentList $profileArgs -StdoutPath $profileOut -StderrPath $profileErr
-                $timing = Get-CliTimingMetrics -DiagnosticPath $profileErr
-                $profileRecord = [pscustomobject]@{ repetition = $repetition; exit_code = $profile.exit_code; executable_path = $profile.executable_path; working_directory = $profile.working_directory; stdout_path = $profile.stdout_path; stderr_path = $profile.stderr_path; arguments = $profile.arguments; argument_line = $profile.argument_line; wall_time_ms = $profile.wall_time_ms; model_loading_time_ms = $timing.model_loading_time_ms; prompt_processing_time_ms = $timing.prompt_processing_time_ms; prompt_processing_tokens = $timing.prompt_processing_tokens; prompt_processing_tokens_per_second = $timing.prompt_processing_tokens_per_second; generation_time_ms = $timing.generation_time_ms; generation_tokens = $timing.generation_tokens; generation_tokens_per_second = $timing.generation_tokens_per_second; time_to_first_token_ms = $null; first_stdout_byte_ms_proxy = $profile.first_stdout_byte_ms_proxy; peak_process_working_set_bytes = $profile.peak_process_working_set_bytes }
+                $profile = Invoke-ObservedProcess -Executable $cliPath -ArgumentList $profileArgs -StdoutPath $profileOut -StderrPath $profileErr -ProgressLabel "CLI profile threads=$threadCount repetition=$repetition"
+                $profileSections = Save-CliOutputSections -RawStdoutPath $profileOut -Prompt $profilePrompt
+                $timing = Get-CliTimingMetrics -DiagnosticPath $profileErr -StandardOutputPath $profileOut
+                $profileRecord = [pscustomobject]@{ repetition = $repetition; exit_code = $profile.exit_code; executable_path = $profile.executable_path; working_directory = $profile.working_directory; stdout_path = $profile.stdout_path; stderr_path = $profile.stderr_path; model_output_path = $profileSections.output_path; runtime_diagnostics_stdout_path = $profileSections.diagnostics_stdout_path; output_extraction_succeeded = $profileSections.split_succeeded; arguments = $profile.arguments; argument_line = $profile.argument_line; wall_time_ms = $profile.wall_time_ms; model_loading_time_ms = $timing.model_loading_time_ms; prompt_processing_time_ms = $timing.prompt_processing_time_ms; prompt_processing_tokens = $timing.prompt_processing_tokens; prompt_processing_tokens_per_second = $timing.prompt_processing_tokens_per_second; generation_time_ms = $timing.generation_time_ms; generation_tokens = $timing.generation_tokens; generation_tokens_per_second = $timing.generation_tokens_per_second; time_to_first_token_ms = $null; first_stdout_byte_ms_proxy = $profile.first_stdout_byte_ms_proxy; peak_process_working_set_bytes = $profile.peak_process_working_set_bytes }
                 $profileRuns += $profileRecord
                 if ($profile.exit_code -ne 0) { $results.errors += "CLI profile $threadCount threads repetition $repetition exited $($profile.exit_code)." }
+                Write-Host "CLI profile threads=$threadCount repetition=$repetition complete (exit $($profile.exit_code))." -ForegroundColor Green
             }
             catch { $results.errors += "CLI profile $threadCount threads repetition $repetition failed: $($_.Exception.Message)" }
         }

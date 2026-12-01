@@ -1,0 +1,36 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12774-171527522
+model      : models/weights/qwen3-0.6b-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> A shop sells 3 notebooks for 240 shillings. At the same price per notebook, how much do 7 notebooks cost? Show the calculation and answer.
+<think>
+Okay, let's see. The problem says that a shop sells 3 notebooks for 240 shillings. So, first, I need to figure out the cost of one notebook. If 3 notebooks cost 240 shillings, then dividing 240 by 3 should give me the price per notebook. Let me do that: 240 divided by 3. Hmm, 3 times 80 is 240, right? So that would be 80 shillings per notebook. 
+
+Now, the question is asking how much 7 notebooks would
+
+[ Prompt: 27.6 t/s | Generation: 12.2 t/s ]
+
+
+Exiting...

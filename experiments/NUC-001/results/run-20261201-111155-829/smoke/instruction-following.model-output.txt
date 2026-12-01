@@ -1,0 +1,4 @@
+<think>
+Okay, the user wants exactly three bullet points, each with one primary color. Let me start by recalling the primary colors. They are red, blue, and yellow. So each bullet needs to mention one of these.
+
+First bullet: Red. That's a primary color. Second bullet: Blue. Third: Yellow. That's straightforward. Wait, but maybe I should check if there are any other primary colors. No, red, blue, and yellow are the standard primary colors. So the answer should be three bullet points each with one of these. Let me make sure there's no mistake. Yep, each bullet has a
