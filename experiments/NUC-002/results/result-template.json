@@ -1,0 +1,63 @@
+{
+  "experiment_id": "NUC-002",
+  "run_id": "REPLACE_WITH_COLAB_UTC_RUN_ID",
+  "status": "not_run",
+  "timestamp_utc": null,
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "file": "model.safetensors",
+    "published_size_bytes": 1503300328,
+    "actual_size_bytes": null,
+    "published_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "actual_sha256": null,
+    "license": "Apache-2.0 (pinned repository declaration; license text applies)"
+  },
+  "runtime": {
+    "environment": "Google Colab",
+    "python": null,
+    "platform": null,
+    "numpy": null,
+    "pandas": null,
+    "torch": null,
+    "safetensors": null,
+    "zstandard": null,
+    "hardware": null
+  },
+  "configuration": {
+    "random_seed": 20261201,
+    "near_zero_absolute_threshold": 0.001,
+    "near_zero_relative_threshold": 0.001,
+    "stats_sampling_method": "bounded deterministic sample for percentiles/outliers; exact streaming accumulations for listed exact metrics",
+    "compression_levels": {
+      "deflate": 6,
+      "gzip": 6,
+      "zstandard": 3
+    },
+    "matrix_method": "randomized range finder and projected SVD; no exact full SVD",
+    "full_checkpoint_compression_enabled": false
+  },
+  "architecture": {
+    "published_config": null,
+    "theoretical_parameter_count": null,
+    "stored_tensor_elements": null,
+    "unique_parameter_count": null,
+    "reconciliation_difference": null
+  },
+  "outputs": {
+    "architecture_json": null,
+    "tensor_inventory_csv": null,
+    "weight_statistics_csv": null,
+    "compression_results_csv": null,
+    "matrix_analysis_csv": null,
+    "plots": [],
+    "archive": null
+  },
+  "interpretation_limits": [
+    "Weight statistics and spectral energy are not evidence of capability retention.",
+    "Observed redundancy does not prove safe parameter removal.",
+    "Storage compression does not imply lower inference memory or computation.",
+    "Capability benchmarking belongs to NUC-003."
+  ],
+  "measurement_gaps": []
+}
