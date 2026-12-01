@@ -1,0 +1,112 @@
+{
+  "experiment_id": "NUC-002",
+  "run_id": "20261201T120938Z",
+  "model": {
+    "id": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "repository_url": "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca",
+    "file": "model.safetensors",
+    "published_size_bytes": 1503300328,
+    "published_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "license": "Apache-2.0 (pinned repository metadata; verify license text before reuse)"
+  },
+  "checkpoint_acquired": true,
+  "checkpoint_actual_size_bytes": 1503300328,
+  "checkpoint_actual_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "processor": "x86_64",
+    "cpu_count": 2,
+    "numpy": "2.4.6",
+    "pandas": "2.2.3",
+    "matplotlib": "3.10.0",
+    "torch": "2.14.1+cu130",
+    "safetensors": "0.8.0",
+    "zstandard": "0.25.0",
+    "seed": 20261201,
+    "run_started_utc": "2026-12-01T12:09:43.446116+00:00",
+    "torch_runtime_version": "2.14.1+cu130",
+    "cuda_available": true,
+    "cuda_devices": [
+      "Tesla T4"
+    ],
+    "system_ram_bytes": 13605818368
+  },
+  "configuration": {
+    "random_seed": 20261201,
+    "abs_near_zero_threshold": 0.001,
+    "relative_near_zero_threshold": 0.001,
+    "stats_sample_cap_per_tensor": 200000,
+    "compression_sample_bytes_per_tensor": 262144,
+    "compression_levels": {
+      "deflate": 6,
+      "gzip": 6,
+      "zstandard": 3
+    },
+    "matrix_sketch_rank": 96,
+    "matrix_reconstruction_ranks": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "full_checkpoint_compression_enabled": false
+  },
+  "status": "measured",
+  "outputs": [
+    {
+      "path": "architecture.json",
+      "size_bytes": 1541,
+      "sha256": "388a9e9e3f81172b3de00d98ec33dc1055271ac652a952b1686345eb9af9d950"
+    },
+    {
+      "path": "compression_results.csv",
+      "size_bytes": 199502,
+      "sha256": "94e3cec0832835ba06dda33e9f1e3ec7c241c54102fc9017ed2dcf33f5a06aeb"
+    },
+    {
+      "path": "config.json",
+      "size_bytes": 726,
+      "sha256": "660db3b73d788119c04535e48cf9be5f55bc3100841a718637ae695b442f27dd"
+    },
+    {
+      "path": "experiment-config.json",
+      "size_bytes": 597,
+      "sha256": "c9dea910b8811c959b867da6a3c00bda6b119a4114dfccd1542781e85b976040"
+    },
+    {
+      "path": "matrix_analysis.csv",
+      "size_bytes": 50322,
+      "sha256": "2926ce75a33a7bf4673f716af2380f59e1e8fcc0819a785e06c36318e276652a"
+    },
+    {
+      "path": "plots/layerwise_std.png",
+      "size_bytes": 90044,
+      "sha256": "08cf7139ddce4bc9c7655543b8ad492741508528dc96385db90c910c5cef03be"
+    },
+    {
+      "path": "plots/weight_histogram.png",
+      "size_bytes": 40228,
+      "sha256": "43a6ff1cba02da056612c68ff140ce6477da5141125d5df65669f9d64500da8c"
+    },
+    {
+      "path": "tensor_inventory.csv",
+      "size_bytes": 29070,
+      "sha256": "908c57a8bea3b64cc1493d85b69558e270da7add88701b9c33d4079eb3d5ac76"
+    },
+    {
+      "path": "weight_statistics.csv",
+      "size_bytes": 166109,
+      "sha256": "753d57e7271ec0c8ed1858e2366e3a62e7211a6cdd0f37b09227d1e9df12326b"
+    }
+  ],
+  "limitations": [
+    "No training, pruning, fine-tuning, weight modification, inference, or capability benchmarking.",
+    "Weight statistics and matrix structure do not establish intelligence retention.",
+    "Percentiles/outlier values and low-rank spectrum are sample/approximation based as documented.",
+    "Compression speed depends on Colab hardware; peak memory was not instrumented.",
+    "No parameter redundancy observation by itself proves safe pruning."
+  ]
+}

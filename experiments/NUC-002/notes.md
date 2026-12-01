@@ -18,13 +18,22 @@
 - **Notebook starting state:** metadata/config fetch and download toggle existed. Its prior tensor inspection only listed shapes/dtypes and its distribution scan computed basic moments plus one global sample histogram. It did not implement stages C–F. Existing implementation was replaced with the full staged Colab workflow; no local model or ML framework was acquired.
 - **NUC-001 relation:** NUC-001 was reported executed and committed as `67991a4`; its run contains measurement gaps, including CLI exit codes, per-profile peak memory, exact TTFT, energy/thermal metrics, and request-level network observation. NUC-002 does not alter its raw results and makes no capability-retention claim.
 
-## Open questions for measured Colab runs
+## Reviewed measured run
 
-1. Do checkpoint tensor dtypes and shapes reconcile to the theoretical parameter formula? Report all unexplained difference.
-2. How much serialized file size is attributable to tensor payload bytes versus the remaining format/header bytes? Do not attribute the difference without direct evidence.
-3. Which components dominate stored elements and bytes?
-4. How do exact zero/near-zero rates and sampled distribution summaries vary by tensor/layer?
-5. How do bounded-sample codecs compare in ratio and runtime, and does optional streaming whole-file compression reconstruct byte-identically?
-6. What approximate spectral patterns appear in selected matrices under the documented randomized method?
+- **Run:** `20261201T120938Z`; original checkpoint acquired and hash-verified inside Colab.
+- **Archive:** `results/run-20261201T120938Z/`; import manifest confirms all provenance-declared output hashes. See the run's review note for the archive digest and measurement caveats.
+- **Measured inventory:** 311 stored tensors, all BF16, 751,632,384 serialized elements. Config-based embedding-tie deduplication gives 596,049,920 parameters. Exact full-tensor equality for `model.embed_tokens.weight` and `lm_head.weight` was not tested.
+- **Count reconciliation:** config-only theoretical unique count was 596,042,752. Inventory includes 56 Q/K norm vectors, 128 elements each, totaling 7,168 additional elements (28 × (128 + 128)); those terms were omitted from the original theoretical formula.
+- **Weight scan:** 0 exact zeros and 0 nonfinite values. Parameter-weighted `|w| <= 0.001` rate is 3.2049%. Parameter-weighted per-tensor exact BF16 bit-pattern entropy is 10.5464 bits/scalar. This is descriptive encoding entropy, not semantic information.
+- **Sample compression:** 311 bounded samples per codec (933 total; up to 256 KiB from each tensor). Aggregate sample byte reductions: DEFLATE-6 20.2087%, GZIP-6 20.2015%, Zstandard-3 21.4251%. All 933 reconstruction SHA-256 comparisons passed. These are sample-only results; full-checkpoint compression was not performed.
+- **Matrix analysis:** 24 rows from randomized range-finder/projected-SVD analyses of six representative matrices across layers 0, 14, and 27. Rank-64 relative Frobenius errors range 90.5438%–95.3127%. No full SVD or weight replacement was performed.
+- **Interpretation:** no inference, capability benchmark, or intelligence-retention measurement was performed. These findings do not establish safe pruning, model equivalence, or reduced inference memory/compute.
 
-No Colab measurement has been run as part of initializing this experiment. Populate run findings only from archived outputs and provenance.
+## Remaining questions
+
+1. Are the embedding and output-head tensors exactly equal across every stored BF16 element? Their recorded statistics and bounded compression-sample hashes match, but full-tensor equality is unverified.
+2. How do full-checkpoint DEFLATE, GZIP, and Zstandard compression compare under explicit Colab resource gates and byte-identical reconstruction checks?
+3. Can lossless BF16 byte-plane entropy coding improve end-to-end file compression after encoder metadata and runtime cost are included?
+4. How does lossless compression perform on the existing NUC-001 Q4_K_M GGUF artifact?
+
+These are proposed follow-up experiments only. No additional large experiment has been run.

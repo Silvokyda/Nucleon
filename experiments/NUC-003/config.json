@@ -1,0 +1,52 @@
+{
+  "experiment_id": "NUC-003",
+  "title": "Original-Precision Capability Baseline",
+  "status": "prepared_not_executed",
+  "research_question": "What task-level capability scores does the unmodified original BF16 Qwen3-0.6B model produce under a frozen, reproducible evaluation protocol?",
+  "model": {
+    "repository": "Qwen/Qwen3-0.6B",
+    "revision": "c1899de289a04d12100db370d81485cdf75e47ca",
+    "file": "model.safetensors",
+    "format": "Safetensors",
+    "precision": "BF16",
+    "published_size_bytes": 1503300328,
+    "published_sha256": "f47f71177f32bcd101b7573ec9171e6a57f4f4d31148d38e382306f42996874b",
+    "declared_license": "Apache-2.0"
+  },
+  "execution": {
+    "environment": "Google Colab planned; exact runtime/hardware not yet frozen",
+    "checkpoint_acquisition_default": false,
+    "checkpoint_acquisition_approved_for_this_experiment": false,
+    "dataset_downloaded": false,
+    "evaluation_executed": false,
+    "modify_original_weights": false
+  },
+  "evaluation_protocol": {
+    "status": "must_be_frozen_before_execution",
+    "benchmark_suites": [],
+    "dataset_revisions_and_splits": [],
+    "licenses_and_use_conditions": [],
+    "prompt_templates": [],
+    "tokenizer_revision": null,
+    "scoring_implementation": null,
+    "decoding_and_stopping_settings": null,
+    "context_limit": null,
+    "sample_size_and_uncertainty_method": null,
+    "calibration_evaluation_separation": "required"
+  },
+  "required_record": [
+    "exact model and tokenizer revision, file size, and SHA-256",
+    "Python, framework, inference, evaluation harness, and dependency versions",
+    "runtime hardware, accelerator, memory, operating system, and timestamp",
+    "dataset name, immutable revision, split, license, selected examples, and hashes where permitted",
+    "exact prompt/template, decoding, stop, context, and scoring settings",
+    "task-level raw scores, denominators, skipped/error cases, and uncertainty",
+    "raw outputs or auditable response records subject to data license",
+    "all deviations, missing measurements, and interpretation limits"
+  ],
+  "limitations": [
+    "No capability evaluation or inference has been performed.",
+    "Candidate benchmark sets are not selected until versions, licenses, and protocol are reviewed.",
+    "A benchmark baseline covers only the selected tasks and does not establish universal intelligence."
+  ]
+}

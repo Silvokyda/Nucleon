@@ -1,0 +1,23 @@
+{
+  "experiment_id": "NUC-002",
+  "random_seed": 20261201,
+  "abs_near_zero_threshold": 0.001,
+  "relative_near_zero_threshold": 0.001,
+  "stats_sample_cap_per_tensor": 200000,
+  "compression_sample_bytes_per_tensor": 262144,
+  "compression_sample_method": "first contiguous bytes from each tensor in Safetensors iteration order",
+  "compression_levels": {
+    "deflate": 6,
+    "gzip": 6,
+    "zstandard": 3
+  },
+  "matrix_sketch_rank": 96,
+  "matrix_reconstruction_ranks": [
+    8,
+    16,
+    32,
+    64
+  ],
+  "full_checkpoint_compression_enabled": false,
+  "download_original_weights": true
+}
