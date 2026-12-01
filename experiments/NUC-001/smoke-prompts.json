@@ -1,7 +1,7 @@
 {
   "experiment_id": "NUC-001",
   "status": "prepared_not_run",
-  "reasoning_mode": "thinking enabled via Qwen3 chat-template default; verify actual GGUF template/runtime behavior before running",
+  "reasoning_mode": "explicit llama.cpp --reasoning on; reasoning budget -1 (unrestricted); --reasoning-format none",
   "generation_settings": {
     "context_tokens": 2048,
     "threads_initial": 4,
@@ -11,7 +11,13 @@
     "top_p": 0.8,
     "top_k": 20,
     "min_p": 0,
-    "repeat_penalty": 1.0
+    "repeat_penalty": 1.0,
+    "seed": 42,
+    "reasoning_effort": "default",
+    "reasoning_budget": -1,
+    "reasoning_format": "none",
+    "reasoning_trace_preservation": true,
+    "chat_template": "embedded GGUF metadata template, llama.cpp default, no override"
   },
   "prompts": [
     {
@@ -46,5 +52,5 @@
     }
   ],
   "outputs": null,
-  "note": "These smoke prompts are functional checks, not a benchmark or statistically meaningful capability evaluation. Outputs remain null until actually generated and saved verbatim. Verify the selected runtime accepts the settings before execution."
+  "note": "These smoke prompts are functional checks, not a benchmark or statistically meaningful capability evaluation. Outputs remain null until generated and saved in run-specific raw files. The runner uses the embedded GGUF chat template without override and fixed seed 42."
 }

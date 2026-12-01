@@ -1,0 +1,36 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12774-171527522
+model      : models/weights/qwen3-0.6b-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Jibu kwa Kiswahili: Taja njia mbili rahisi za kuhifadhi maji nyumbani.
+<think>
+Okay, the user is asking in Kiswahili for a translation of "Taja njia mbili rahisi za kuhifadhi maji nyumbani." Let me break this down. The sentence is "Taja njia mbili rahisi za kuhifadhi maji nyumbani." 
+
+First, I need to translate each part. "Taja" is "I" in this context. Next, "njia mbili rahisi" translates to "I have knowledge." Then "za kuhifadhi maji nyumbani" means "of the people." So
+
+[ Prompt: 143.0 t/s | Generation: 35.3 t/s ]
+
+
+Exiting...

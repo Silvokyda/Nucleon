@@ -1,6 +1,6 @@
 # NUC-001 — Cross-Device Offline Inference Baseline
 
-**Status:** Awaiting artifact download approval. No inference run has been performed.
+**Status:** Pinned artifacts acquired and checksums verified. The self-contained runner is prepared and passed its online preflight; actual inference and performance measurements await manual offline execution.
 
 ## Research question
 
@@ -8,7 +8,7 @@ Can a quantized open-weight language model execute entirely offline on ordinary 
 
 ## Candidate setup
 
-See `config.json` and `artifact-manifest.json`. Hugging Face metadata now pins the model file repository/revision, declared license, exact size, and published SHA-256; the artifact is not downloaded, so its local hash remains unverified. The selected runtime is llama.cpp b12774 Windows x64 CPU, a prerelease explicitly approved for this experiment. Its source URL, archive size, published SHA-256, architecture, and prerelease status are in the manifest. No automatic download is provided.
+See `config.json` and `artifact-manifest.json`. Hugging Face metadata pins the model file repository/revision, declared license, exact size, and published SHA-256. The local model is 484,220,000 bytes and its SHA-256 matches the published value. The llama.cpp b12774 Windows x64 CPU prerelease archive and its published SHA-256 are also verified; extracted `runtime/bin/` files total 53,841,408 bytes. No automatic download is provided.
 
 The initial quantized model is a runtime baseline only. Evaluate an original-precision version in a subsequent controlled comparison before making capability-retention claims.
 
@@ -22,12 +22,26 @@ The initial quantized model is a runtime baseline only. Evaluate an original-pre
 
 ## Run prerequisites
 
-1. Ensure C: has at least 10 GB free and obtain separate explicit approval before any artifact download.
+1. The 10 GB C: free-space gate was satisfied before the approved downloads and remains satisfied (21.4 GB observed after acquisition).
 2. Use the pinned b12774 Windows x64 CPU prerelease archive and verify its SHA-256.
 3. Verify the model metadata in `artifact-manifest.json`, then locally verify the downloaded file checksum.
-4. Obtain compatible precompiled Windows CPU `llama-cli.exe` and `llama-bench.exe`; inspect their release and help output. Place them under ignored `runtime/bin/`.
-5. Run the scripts with networking explicitly denied/monitored according to `docs/BENCHMARK_PROTOCOL.md`.
-6. Record outputs and complete `results/result-template.json` for each run. Use separate run IDs and retain raw output.
+4. The pinned b12774 Windows x64 CPU binaries are acquired under ignored `runtime/bin/`; their release metadata, checksums, and inspected help are recorded in `artifact-manifest.json` and `results/`.
+5. Before the verification and performance runs, manually disconnect all network access; the assistant will not disable networking. Then run the scripts using `--offline` and the documented protocol.
+6. The self-contained runner creates a run-specific `results.json`, `summary.md`, and raw output/diagnostic files. Keep those files together; do not treat smoke responses as scored capability results.
+
+## Self-contained offline runner
+
+From the repository root, run the following command after manually disconnecting Wi-Fi, Ethernet, VPN, tethering, and other network access:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-nuc001-offline.ps1
+```
+
+The runner reuses the local verified model/runtime, `config.json`, and all six prompts in `smoke-prompts.json`. It asks for the exact confirmation `DISCONNECTED`, runs the smoke prompts at the configured 4-thread setting, then runs llama-bench with 1, 2, 4, and 8 threads and three repetitions per configuration, plus three repeated llama-cli profiles per configuration for loading, diagnostic timing, and memory sampling. It writes raw stdout and stderr separately, `results.json`, and `summary.md` into a timestamped directory under `experiments/NUC-001/results/`.
+
+The runner records adapter and active default-route snapshots before and after execution. Those observations do not prove whether a network request was attempted; no packet capture, firewall enforcement, or request tracing is included. Exact time to first token is unavailable; first stdout byte is retained only as a proxy. Missing runtime timing fields remain null. Energy and thermal measurements are unavailable. Smoke prompts are functionality checks, not an intelligence score, and no original-precision capability baseline exists.
+
+An online, inference-free preflight can be run with `powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run-nuc001-offline.ps1 -PreflightOnly`.
 
 ## Result format
 

@@ -1,0 +1,357 @@
+﻿{
+    "experiment_id":  "NUC-001",
+    "run_id":  "20261201-111155-829",
+    "status":  "running_smoke_prompts",
+    "started_at_local":  "2026-12-01T11:12:01.4283116+03:00",
+    "started_at_utc":  "2026-12-01T08:12:01.4283116Z",
+    "run_directory":  "experiments/NUC-001/results/run-20261201-111155-829",
+    "artifacts":  {
+                      "model":  {
+                                    "repository":  "QuantFactory/Qwen3-0.6B-GGUF",
+                                    "revision":  "898fbebea59d00726d5c94f820cca987ebe29c42",
+                                    "filename":  "Qwen3-0.6B.Q4_K_M.gguf",
+                                    "local_path":  "models/weights/qwen3-0.6b-q4_k_m.gguf",
+                                    "license":  "apache-2.0",
+                                    "quantization":  "Q4_K_M",
+                                    "size_bytes":  484220000,
+                                    "expected_sha256":  "7af3fdf842f87b24672f8a7f1dd50404043f0bfb71093ff91c31d2b49df4631d",
+                                    "local_sha256":  "7af3fdf842f87b24672f8a7f1dd50404043f0bfb71093ff91c31d2b49df4631d",
+                                    "local_sha256_verified":  true
+                                },
+                      "runtime":  {
+                                      "repository":  "ggml-org/llama.cpp",
+                                      "release":  "b12774",
+                                      "prerelease":  true,
+                                      "build_identifier":  "171527522610996f5f0acf12334e185156ca8f44",
+                                      "architecture":  "Windows x64 (x86_64)",
+                                      "archive_size_bytes":  25288075,
+                                      "archive_expected_sha256":  "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836",
+                                      "archive_local_sha256":  "44b70b20f3374eec3d16a002beceefef33cc3565678caeb3eea5f6cacba61836",
+                                      "archive_local_sha256_verified":  true,
+                                      "cli_version_output_path":  "preflight/llama-cli-version.stdout.txt",
+                                      "bench_version_output_path":  "preflight/llama-bench-version.stdout.txt",
+                                      "cli_version":  "version: 1.1.0-dev (build 12774, commit 171527522)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+                                      "bench_version":  "load_backend: loaded RPC backend from C:\\Users\\silvance\\Desktop\\Nucleon\\runtime\\bin\\ggml-rpc.dll\r\nload_backend: loaded CPU backend from C:\\Users\\silvance\\Desktop\\Nucleon\\runtime\\bin\\ggml-cpu-haswell.dll\r\nversion: 1.1.0-dev (build 12774, commit 171527522)\r\nbuilt with Clang 22.1.8 for Windows x86_64",
+                                      "cli_version_exit_code":  0,
+                                      "bench_version_exit_code":  0
+                                  }
+                  },
+    "hardware":  {
+                     "computer":  {
+                                      "Manufacturer":  "HP",
+                                      "Model":  "HP EliteBook 830 G7 Notebook PC",
+                                      "TotalPhysicalMemory":  34122080256
+                                  },
+                     "processors":  [
+                                        {
+                                            "Name":  "Intel(R) Core(TM) i7-10610U CPU @ 1.80GHz",
+                                            "NumberOfCores":  4,
+                                            "NumberOfLogicalProcessors":  8,
+                                            "MaxClockSpeed":  2304
+                                        }
+                                    ],
+                     "operating_system":  {
+                                              "Caption":  "Microsoft Windows 11 Pro",
+                                              "Version":  "10.0.26200",
+                                              "BuildNumber":  "26200",
+                                              "OSArchitecture":  "64-bit",
+                                              "LastBootUpTime":  "\/Date(1796105600500)\/"
+                                          },
+                     "power_mode":  null,
+                     "power_mode_unavailable_reason":  "Not collected by this runner."
+                 },
+    "configuration":  {
+                          "context_tokens":  2048,
+                          "initial_threads":  4,
+                          "thread_sweep":  [
+                                               1,
+                                               2,
+                                               4,
+                                               8
+                                           ],
+                          "repetitions_per_thread_configuration":  3,
+                          "gpu_layers":  0,
+                          "max_generated_tokens":  128,
+                          "temperature":  0.7,
+                          "top_p":  0.8,
+                          "top_k":  20,
+                          "min_p":  0,
+                          "repeat_penalty":  1,
+                          "seed":  42,
+                          "reasoning_mode":  "on",
+                          "reasoning_effort":  "default",
+                          "reasoning_budget":  -1,
+                          "reasoning_format":  "none",
+                          "reasoning_trace_preservation":  true,
+                          "chat_template":  {
+                                                "source":  "embedded model GGUF metadata",
+                                                "override":  false,
+                                                "template_name":  null,
+                                                "template_content":  null,
+                                                "runtime_metadata_excerpt":  [
+
+                                                                             ],
+                                                "note":  "llama.cpp runtime default is used; exact template text/name is not separately extracted by this runner unless emitted in runtime diagnostics."
+                                            },
+                          "benchmark_prompt_tokens":  512,
+                          "benchmark_generation_tokens":  128,
+                          "benchmark_context_tokens":  null,
+                          "benchmark_context_unavailable_reason":  "llama-bench b12774 help exposes prompt/generation sizes but no context-size option; CLI profile runs explicitly use the configured 2048-token context.",
+                          "benchmark_method":  "llama-bench prompt-processing and token-generation tests; sampler/chat-template settings are not applicable to llama-bench throughput kernels.",
+                          "smoke_prompt_source":  "experiments/NUC-001/smoke-prompts.json",
+                          "config_source":  "experiments/NUC-001/config.json"
+                      },
+    "offline_verification":  {
+                                 "manual_confirmation_recorded":  true,
+                                 "confirmation_phrase":  "DISCONNECTED",
+                                 "llama_cli_offline_flag_used":  true,
+                                 "llama_bench_offline_flag_used":  true,
+                                 "network_adapters_before":  {
+                                                                 "observed_at_local":  "2026-12-01T11:12:12.2527170+03:00",
+                                                                 "adapters":  [
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 10",
+                                                                                      "InterfaceDescription":  "WAN Miniport (Network Monitor)",
+                                                                                      "InterfaceIndex":  19,
+                                                                                      "Status":  "Up",
+                                                                                      "MediaConnectionState":  1,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Wi-Fi",
+                                                                                      "InterfaceDescription":  "Intel(R) Wi-Fi 6 AX201 160MHz",
+                                                                                      "InterfaceIndex":  17,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  2,
+                                                                                      "LinkSpeed":  "146 Mbps",
+                                                                                      "MacAddress":  "70-9C-D1-86-73-15",
+                                                                                      "Virtual":  false
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Ethernet (Kernel Debugger)",
+                                                                                      "InterfaceDescription":  "Microsoft Kernel Debug Network Adapter",
+                                                                                      "InterfaceIndex":  16,
+                                                                                      "Status":  "Not Present",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 6",
+                                                                                      "InterfaceDescription":  "WAN Miniport (PPPOE)",
+                                                                                      "InterfaceIndex":  15,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 3",
+                                                                                      "InterfaceDescription":  "WAN Miniport (IKEv2)",
+                                                                                      "InterfaceIndex":  14,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Teredo Tunneling Pseudo-Interface",
+                                                                                      "InterfaceDescription":  "",
+                                                                                      "InterfaceIndex":  13,
+                                                                                      "Status":  "Not Present",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "vSwitch (Default Switch)",
+                                                                                      "InterfaceDescription":  "Hyper-V Virtual Switch Extension Adapter",
+                                                                                      "InterfaceIndex":  10,
+                                                                                      "Status":  "Up",
+                                                                                      "MediaConnectionState":  1,
+                                                                                      "LinkSpeed":  "10 Gbps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 5",
+                                                                                      "InterfaceDescription":  "WAN Miniport (PPTP)",
+                                                                                      "InterfaceIndex":  12,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 4",
+                                                                                      "InterfaceDescription":  "WAN Miniport (L2TP)",
+                                                                                      "InterfaceIndex":  11,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 1",
+                                                                                      "InterfaceDescription":  "Microsoft Wi-Fi Direct Virtual Adapter",
+                                                                                      "InterfaceIndex":  9,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  2,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "70-9C-D1-86-73-16",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 8",
+                                                                                      "InterfaceDescription":  "WAN Miniport (IP)",
+                                                                                      "InterfaceIndex":  8,
+                                                                                      "Status":  "Up",
+                                                                                      "MediaConnectionState":  1,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 9",
+                                                                                      "InterfaceDescription":  "WAN Miniport (IPv6)",
+                                                                                      "InterfaceIndex":  7,
+                                                                                      "Status":  "Up",
+                                                                                      "MediaConnectionState":  1,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "vEthernet (Default Switch)",
+                                                                                      "InterfaceDescription":  "Hyper-V Virtual Ethernet Adapter",
+                                                                                      "InterfaceIndex":  21,
+                                                                                      "Status":  "Up",
+                                                                                      "MediaConnectionState":  1,
+                                                                                      "LinkSpeed":  "10 Gbps",
+                                                                                      "MacAddress":  "00-15-5D-01-A1-00",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 2",
+                                                                                      "InterfaceDescription":  "WAN Miniport (SSTP)",
+                                                                                      "InterfaceIndex":  5,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Microsoft IP-HTTPS Platform Interface",
+                                                                                      "InterfaceDescription":  "",
+                                                                                      "InterfaceIndex":  4,
+                                                                                      "Status":  "Not Present",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "Local Area Connection* 7",
+                                                                                      "InterfaceDescription":  "Microsoft Wi-Fi Direct Virtual Adapter #2",
+                                                                                      "InterfaceIndex":  3,
+                                                                                      "Status":  "Disconnected",
+                                                                                      "MediaConnectionState":  2,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "72-9C-D1-86-73-15",
+                                                                                      "Virtual":  true
+                                                                                  },
+                                                                                  {
+                                                                                      "Name":  "6to4 Adapter",
+                                                                                      "InterfaceDescription":  "",
+                                                                                      "InterfaceIndex":  2,
+                                                                                      "Status":  "Not Present",
+                                                                                      "MediaConnectionState":  0,
+                                                                                      "LinkSpeed":  "0 bps",
+                                                                                      "MacAddress":  "",
+                                                                                      "Virtual":  true
+                                                                                  }
+                                                                              ],
+                                                                 "adapters_query_error":  null,
+                                                                 "active_store_default_routes":  [
+                                                                                                     {
+                                                                                                         "DestinationPrefix":  "0.0.0.0/0",
+                                                                                                         "NextHop":  "192.168.150.1",
+                                                                                                         "InterfaceAlias":  "Wi-Fi",
+                                                                                                         "InterfaceIndex":  17,
+                                                                                                         "RouteMetric":  0,
+                                                                                                         "State":  0,
+                                                                                                         "PolicyStore":  null
+                                                                                                     },
+                                                                                                     {
+                                                                                                         "DestinationPrefix":  "::/0",
+                                                                                                         "NextHop":  "fe80::4abf:74ff:fe3b:76ca",
+                                                                                                         "InterfaceAlias":  "Wi-Fi",
+                                                                                                         "InterfaceIndex":  17,
+                                                                                                         "RouteMetric":  256,
+                                                                                                         "State":  0,
+                                                                                                         "PolicyStore":  null
+                                                                                                     }
+                                                                                                 ],
+                                                                 "routes_query_error":  null,
+                                                                 "interpretation":  "Read-only adapter and route observations only. These do not establish whether any network request was attempted or prove network isolation."
+                                                             },
+                                 "default_routes_before":  [
+                                                               {
+                                                                   "DestinationPrefix":  "0.0.0.0/0",
+                                                                   "NextHop":  "192.168.150.1",
+                                                                   "InterfaceAlias":  "Wi-Fi",
+                                                                   "InterfaceIndex":  17,
+                                                                   "RouteMetric":  0,
+                                                                   "State":  0,
+                                                                   "PolicyStore":  null
+                                                               },
+                                                               {
+                                                                   "DestinationPrefix":  "::/0",
+                                                                   "NextHop":  "fe80::4abf:74ff:fe3b:76ca",
+                                                                   "InterfaceAlias":  "Wi-Fi",
+                                                                   "InterfaceIndex":  17,
+                                                                   "RouteMetric":  256,
+                                                                   "State":  0,
+                                                                   "PolicyStore":  null
+                                                               }
+                                                           ],
+                                 "network_adapters_after":  null,
+                                 "default_routes_after":  null,
+                                 "network_request_observation":  null,
+                                 "network_request_observation_unavailable_reason":  "No packet capture, firewall enforcement, or request-level tracing is performed by this runner. Adapter and route state alone do not prove whether network requests were attempted."
+                             },
+    "model_storage_bytes":  484220000,
+    "prompt_processing_tokens_per_second":  null,
+    "generation_tokens_per_second":  null,
+    "model_loading_time_ms":  null,
+    "time_to_first_token_ms":  null,
+    "time_to_first_token_unavailable_reason":  "Exact first-token timing is not exposed by the selected invocation. A first stdout byte proxy is recorded per process and is not equivalent to TTFT.",
+    "peak_process_memory_bytes":  null,
+    "energy_measurement":  null,
+    "energy_unavailable_reason":  "No power/energy measurement instrumentation is used.",
+    "thermal_throttling_observation":  null,
+    "thermal_unavailable_reason":  "No thermal or throttling sensors are queried.",
+    "smoke_prompt_runs":  [
+
+                          ],
+    "thread_benchmarks":  [
+
+                          ],
+    "errors":  [
+                   "Smoke prompt general-knowledge failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\"",
+                   "Smoke prompt arithmetic failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\"",
+                   "Smoke prompt logical-reasoning failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\"",
+                   "Smoke prompt basic-coding failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\"",
+                   "Smoke prompt instruction-following failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\"",
+                   "Smoke prompt kiswahili failed to launch/capture: Exception calling \"Match\" with \"2\" argument(s): \"Value cannot be null.\r\nParameter name: input\""
+               ]
+}

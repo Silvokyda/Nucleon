@@ -1,0 +1,38 @@
+
+
+Loading model... 
+
+▄▄ ▄▄
+██ ██
+██ ██  ▀▀█▄ ███▄███▄  ▀▀█▄    ▄████ ████▄ ████▄
+██ ██ ▄█▀██ ██ ██ ██ ▄█▀██    ██    ██ ██ ██ ██
+██ ██ ▀█▄██ ██ ██ ██ ▀█▄██ ██ ▀████ ████▀ ████▀
+                                    ██    ██
+                                    ▀▀    ▀▀
+
+build      : b12774-171527522
+model      : models/weights/qwen3-0.6b-q4_k_m.gguf
+ftype      : Q4_K - Medium
+modalities : text
+
+available commands:
+  /exit or Ctrl+C     stop or exit
+  /regen              regenerate the last response
+  /clear              clear the chat history
+  /read <file>        add a text file
+  /glob <pattern>     add text files using globbing pattern
+
+
+
+> Write a Python function that returns the largest integer in a non-empty list without using max(). Include one short example call.
+<think>
+Okay, I need to write a Python function that finds the largest integer in a non-empty list without using the built-in max() function. Hmm, how can I approach this?
+
+First, I remember that the standard way to find the maximum is to iterate through the list and keep track of the maximum value encountered. But since I can't use max(), I need to implement that manually. So, maybe I can loop through each element and compare them with the current maximum.
+
+Let me think. Let's say the list is called arr. Initialize the maximum variable as the first element. Then, for each subsequent element, compare it
+
+[ Prompt: 126.3 t/s | Generation: 33.7 t/s ]
+
+
+Exiting...

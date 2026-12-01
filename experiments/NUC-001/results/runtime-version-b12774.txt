@@ -1,0 +1,6 @@
+llama-cli.exe: version 1.1.0-dev (build 12774, commit 171527522)
+built with Clang 22.1.8 for Windows x86_64
+llama-bench.exe: version 1.1.0-dev (build 12774, commit 171527522)
+built with Clang 22.1.8 for Windows x86_64
+llama-cli.exe --help: exit 0; full output: llama-cli-help-b12774.txt
+llama-bench.exe --help: exit 0; full output: llama-bench-help-b12774.txt

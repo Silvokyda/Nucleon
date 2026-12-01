@@ -1,7 +1,7 @@
 {
   "experiment_id": "NUC-001",
   "title": "Cross-Device Offline Inference Baseline",
-  "status": "awaiting_artifact_download_approval",
+  "status": "runner_prepared_awaiting_manual_offline_execution",
   "research_question": "Can a quantized open-weight language model execute entirely offline on ordinary consumer hardware with acceptable memory consumption and inference performance?",
   "model": {
     "name": "Qwen3-0.6B",
@@ -38,16 +38,24 @@
     "top_k": 20,
     "min_p": 0,
     "repeat_penalty": 1.0,
-    "reasoning_mode": "thinking enabled by Qwen3 chat-template default; verify with the selected GGUF and runtime",
+    "reasoning_effort": "default",
+    "reasoning_budget": -1,
+    "reasoning_format": "none",
+    "reasoning_trace_preservation": true,
+    "reasoning_mode": "enabled explicitly with llama-cli --reasoning on; reasoning budget -1 (unrestricted); reasoning format none",
+    "seed": 42,
+    "chat_template": "embedded GGUF metadata template, llama.cpp default, no override; exact template content not separately extracted",
     "prompt": "Explain why reproducible experiments matter in one short paragraph."
   },
   "performance_plan": {
     "threads": [1, 2, 4, 8],
     "repetitions_per_thread_configuration_min": 3,
+    "repetitions_per_thread_configuration": 3,
+    "prompt_tokens": 512,
     "gpu_layers": 0,
     "context_tokens": 2048,
     "generation_tokens": 128,
-    "status": "planned_runtime_help_inspection_pending"
+    "status": "runner_prepared_awaiting_manual_offline_execution"
   },
   "targets": {
     "model_storage_bytes_max_exclusive": 500000000,
@@ -75,5 +83,5 @@
     "thermal_throttling_observation_or_unavailable",
     "offline_verification_method"
   ],
-  "notes": "Model metadata and runtime release metadata are pinned in artifact-manifest.json. The model and runtime archive have not been downloaded or locally hashed. The user approved b12774 as the experimental runtime; its prerelease status is accepted. C: now meets the 10 GB free-space gate. Separate explicit approval for the model and runtime downloads is still required."
+  "notes": "Pinned model/runtime were acquired and local SHA-256 values verified on 2026-12-01. The self-contained PowerShell runner passed syntax and online preflight checks; it rechecks local hashes and runtime versions, requires manual offline confirmation, uses --offline, and captures adapter/routes as observations only. No inference or benchmark has been performed yet. The b12774 runtime is a user-approved prerelease. No capability-retention claim is made; original-precision evaluation remains separate."
 }
